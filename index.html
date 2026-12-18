@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#253247">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DinoSueldo">
+<title>DinoSueldo 🦖</title>
+<style>
+:root{--navy:#253247;--ink:#263346;--muted:#748094;--bg:#f4f6fa;--card:#fff;--green:#dff3e5;--green-ink:#247344;--red:#ffe3e1;--red-ink:#a63f3a;--blue:#e1efff;--blue-ink:#285d99;--purple:#eee6ff;--purple-ink:#6546a3;--line:#e8edf3;--shadow:0 8px 24px #26334610}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:650}.app{max-width:1100px;margin:auto;padding:18px}.top{background:var(--navy);color:white;border-radius:22px;padding:22px;box-shadow:var(--shadow)}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:24px;font-weight:850;letter-spacing:-.6px}.brand span{font-size:25px}.sub{color:#cbd5e2;font-size:13px;margin-top:4px}.monthnav{display:flex;align-items:center;gap:8px}.monthnav button{background:#ffffff1c;color:white;padding:8px 12px}.monthnav strong{min-width:145px;text-align:center;text-transform:capitalize}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block;font-size:12px}.stat b{display:block;font-size:24px;margin-top:5px;letter-spacing:-.6px}.stat .hint{font-size:11px;color:var(--muted);margin-top:3px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:15px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:750;padding:5px 0}.day{min-height:77px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:7px;text-align:left;position:relative;color:var(--ink);display:flex;flex-direction:column;gap:4px}.day:hover{border-color:#9cabc0;transform:translateY(-1px)}.day.empty{border:0;background:transparent;pointer-events:none}.day.today{outline:2px solid #7398c8;outline-offset:1px}.day.worked{background:var(--green);border-color:#c6e8d0}.day.hasGap{box-shadow:inset 0 0 0 2px #e59a92}.day.off{background:#f1f2f5}.daynum{font-weight:800;font-size:13px}.daytag{font-size:10px;font-weight:700;line-height:1.15}.daymoney{font-size:10px;color:#526174;margin-top:auto}.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block}.side{display:flex;flex-direction:column;gap:14px}.bigdebt{font-size:28px;font-weight:850;margin:7px 0}.actions{display:flex;flex-wrap:wrap;gap:8px}.primary{background:var(--navy);color:white}.soft{background:#eef2f7;color:var(--ink)}.greenbtn{background:#e0f3e6;color:#256b40}.dangerbtn{background:#fff0ee;color:#a43d36}.sectionline{height:1px;background:var(--line);margin:12px 0}.rowline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}.rowline strong{font-variant-numeric:tabular-nums}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{font-size:12px}.foot{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 5px}
+.modalback{position:fixed;inset:0;background:#18243880;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:92vh;overflow:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 20px 70px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{font-size:19px;margin:0}.x{background:#f0f2f5;padding:7px 11px}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px;color:#536176}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3eb;border-radius:11px;padding:10px 11px;background:#fff;color:var(--ink)}.field textarea{min-height:65px;resize:vertical}.checkrow{display:flex;align-items:center;gap:9px;padding:10px;background:#f5f7fa;border-radius:11px;font-size:13px;font-weight:650}.checkrow input{width:18px;height:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview{background:#f3f6fa;border-radius:12px;padding:10px;font-size:12px;color:#59677a}.listitem{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.listitem:last-child{border:0}.pill{font-size:10px;padding:3px 7px;border-radius:99px;background:#eef2f7;color:#526174}.emptymsg{font-size:13px;color:var(--muted);padding:10px 0}
+@media(max-width:760px){.app{padding:11px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.stat b{font-size:21px}.layout{grid-template-columns:1fr}.day{min-height:65px;padding:5px}.daytag{font-size:9px}.daymoney{font-size:9px}.top{padding:17px}.brand{font-size:21px}.monthnav strong{min-width:118px;font-size:13px}}
+@media(max-width:390px){.day{min-height:58px}.calendar{gap:4px}.daymoney{display:none}.daytag{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="topline">
+      <div><div class="brand">DinoSueldo <span>🦖</span></div><div class="sub">Tu trabajo, tus gastos y tus cuentas claras.</div></div>
+      <div class="monthnav"><button id="prev">‹</button><strong id="monthLabel"></strong><button id="next">›</button></div>
+    </div>
+  </header>
+  <section class="stats">
+    <div class="stat"><small>Sueldo generado</small><b id="gross">$0.00</b><div class="hint">Días trabajados × $20</div></div>
+    <div class="stat"><small>Faltantes</small><b id="gaps" style="color:#b34b45">$0.00</b><div class="hint">Descuento registrado</div></div>
+    <div class="stat"><small>Pasajes y taxi</small><b id="transport" style="color:#356ca6">$0.00</b><div class="hint">Transporte del mes</div></div>
+    <div class="stat"><small>Neto estimado</small><b id="net" style="color:#287346">$0.00</b><div class="hint">Antes de otros descuentos</div></div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panelhead"><div><h2>Calendario laboral</h2><div class="muted">Toca un día para registrar o editar.</div></div><button class="primary" id="addToday">＋ Registrar</button></div>
+      <div class="calendar" id="calendar"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#bfe7ca"></i>Trabajado</span>
+        <span><i class="dot" style="background:#f4c5c1"></i>Con faltante</span>
+        <span><i class="dot" style="background:#e5e7eb"></i>Descanso / sin registro</span>
+        <span><i class="dot" style="background:#d7e9ff"></i>Transporte registrado</span>
+      </div>
+      <div class="sectionline"></div>
+      <div class="toolbar">
+        <button class="soft" id="exportBtn">⬇ Exportar respaldo</button>
+        <button class="soft" id="importBtn">⬆ Importar respaldo</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <div class="panelhead"><h2>💵 Resumen del mes</h2><span class="pill" id="daysCount">0 días</span></div>
+        <div class="rowline"><span>Faltantes descontados</span><strong id="gapTotal">$0.00</strong></div>
+        <div class="rowline"><span>Transporte descontado</span><strong id="transportTotal">$0.00</strong></div>
+        <div class="rowline"><span>Saldo estimado</span><strong id="netSide">$0.00</strong></div>
+        <div class="muted">El sueldo se calcula solo por días marcados como trabajados.</div>
+      </section>
+      <section class="panel">
+        <div class="panelhead"><h2>🧾 Caja chica</h2><span class="pill">Deuda aparte</span></div>
+        <div class="muted">Pendiente por devolver</div><div class="bigdebt" id="pettyDebt">$0.00</div>
+        <div class="rowline"><span>Gastos registrados</span><strong id="pettySpent">$0.00</strong></div>
+        <div class="rowline"><span>Abonos / devoluciones</span><strong id="pettyPaid">$0.00</strong></div>
+        <div class="sectionline"></div>
+        <div class="actions"><button class="primary" id="addExpense">＋ Anotar compra</button><button class="greenbtn" id="addPayment">Registrar abono</button></div>
+        <div class="sectionline"></div>
+        <div class="muted" style="font-weight:750;margin-bottom:4px">Movimientos recientes</div><div id="pettyList"></div>
+      </section>
+      <section class="panel">
+        <div class="panelhead"><h2>⚙️ Tarifas configuradas</h2></div>
+        <div class="rowline"><span>CCNU</span><strong>$0.70</strong></div>
+        <div class="rowline"><span>San Francisco</span><strong>$1.40</strong></div>
+        <div class="rowline"><span>Ventura Mall (lun-sáb)</span><strong>$1.70</strong></div>
+        <div class="rowline"><span>Ventura Mall (domingo)</span><strong>$2.15</strong></div>
+        <div class="muted">Si registras taxi, se usa el valor manual de taxi en lugar de la tarifa fija de esa sucursal.</div>
+      </section>
+    </aside>
+  </main>
+  <div class="foot">DinoSueldo · Los datos se guardan en este dispositivo. Exporta un respaldo para no perderlos. 🦕</div>
+</div>
+
+<div class="modalback" id="dayModal">
+ <div class="modal">
+  <div class="modalhead"><h2 id="dayTitle">Registrar día</h2><button class="x" data-close="dayModal">✕</button></div>
+  <div class="field"><label class="checkrow"><input type="checkbox" id="worked"> Trabajé este día (+$20)</label></div>
+  <div class="field"><label for="branch">Sucursal</label><select id="branch"><option value="">Selecciona una sucursal</option><option>CCNU</option><option>San Francisco</option><option>Ventura Mall</option></select></div>
+  <div class="field"><label class="checkrow"><input type="checkbox" id="taxi"> Tomé taxi (reemplaza la tarifa fija)</label></div>
+  <div class="field" id="taxiWrap" style="display:none"><label for="taxiCost">Costo total del taxi de ese día ($)</label><input id="taxiCost" type="number" min="0" step=".01" placeholder="Ej. 3.50"></div>
+  <div class="field"><label for="gap">Faltante de caja de ese día ($)</label><input id="gap" type="number" min="0" step=".01" placeholder="0.00"></div>
+  <div class="preview" id="dayPreview">Selecciona si trabajaste y la sucursal para calcular el día.</div>
+  <div class="field"><label for="notes">Nota (opcional)</label><textarea id="notes" placeholder="Ej. turno, observaciones..."></textarea></div>
+  <div class="actions"><button class="primary" id="saveDay">Guardar día</button><button class="dangerbtn" id="deleteDay">Borrar registro</button></div>
+ </div>
+</div>
+
+<div class="modalback" id="expenseModal">
+ <div class="modal">
+  <div class="modalhead"><h2>🛍️ Compra de caja chica</h2><button class="x" data-close="expenseModal">✕</button></div>
+  <div class="field"><label>Fecha</label><input id="expenseDate" type="date"></div>
+  <div class="grid2"><div class="field"><label>Concepto</label><select id="expenseType"><option>Comida / almuerzo</option><option>Golosinas</option><option>Bebida</option><option>Otros</option></select></div><div class="field"><label>Valor ($)</label><input id="expenseAmount" type="number" min=".01" step=".01" placeholder="0.00"></div></div>
+  <div class="field"><label>Detalle (opcional)</label><input id="expenseNote" placeholder="Ej. sánduche y jugo"></div>
+  <button class="primary" id="saveExpense">Guardar compra</button>
+ </div>
+</div>
+<div class="modalback" id="paymentModal">
+ <div class="modal">
+  <div class="modalhead"><h2>💚 Registrar devolución / abono</h2><button class="x" data-close="paymentModal">✕</button></div>
+  <div class="field"><label>Fecha</label><input id="paymentDate" type="date"></div>
+  <div class="field"><label>Valor devuelto ($)</label><input id="paymentAmount" type="number" min=".01" step=".01" placeholder="0.00"></div>
+  <div class="field"><label>Detalle (opcional)</label><input id="paymentNote" placeholder="Ej. devolución en efectivo"></div>
+  <button class="primary" id="savePayment">Guardar abono</button>
+ </div>
+</div>
+<script>
+const KEY='dinosueldo_data_v1';
+let data={days:{},petty:[]}, view=new Date(), selected='';
+const $=id=>document.getElementById(id), money=n=>'$'+(Number(n)||0).toFixed(2), num=v=>Math.max(0,Number(v)||0), fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'});
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');data={days:x.days||{},petty:x.petty||[]}}catch(e){data={days:{},petty:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function fare(branch,date,taxi=false,taxiCost=0){if(taxi)return num(taxiCost);if(branch==='CCNU')return .70;if(branch==='San Francisco')return 1.40;if(branch==='Ventura Mall'){const dow=new Date(date+'T12:00:00').getDay();return dow===0?2.15:1.70}return 0}
+function totals(){const ym=`${view.getFullYear()}-${String(view.getMonth()+1).padStart(2,'0')}`;let days=Object.entries(data.days).filter(([k])=>k.startsWith(ym)).map(([,v])=>v);let worked=days.filter(x=>x.worked).length,gap=days.reduce((a,x)=>a+num(x.gap),0),trans=days.reduce((a,x)=>a+num(x.transport),0),gross=worked*20;return{worked,gap,trans,gross,net:gross-gap-trans}}
+function render(){ $('monthLabel').textContent=view.toLocaleDateString('es-EC',{month:'long',year:'numeric'});const t=totals();$('gross').textContent=money(t.gross);$('gaps').textContent=money(t.gap);$('transport').textContent=money(t.trans);$('net').textContent=money(t.net);$('gapTotal').textContent=money(t.gap);$('transportTotal').textContent=money(t.trans);$('netSide').textContent=money(t.net);$('daysCount').textContent=`${t.worked} días`;
+ const cal=$('calendar');cal.innerHTML='';['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(x=>{let e=document.createElement('div');e.className='weekday';e.textContent=x;cal.append(e)});
+ const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,totalDays=new Date(y,m+1,0).getDate();for(let i=0;i<offset;i++){let e=document.createElement('div');e.className='day empty';cal.append(e)}
+ for(let d=1;d<=totalDays;d++){let key=dateKey(y,m,d),v=data.days[key],e=document.createElement('button');e.className='day'+(v?.worked?' worked':' off')+(v&&num(v.gap)>0?' hasGap':'');if(key===new Date().toISOString().slice(0,10))e.classList.add('today');let label=v?(v.worked?(v.branch||'Trabajado'):'Descanso'):'Sin registro';let cost=v?num(v.transport):0;e.innerHTML=`<span class="daynum">${d}</span><span class="daytag">${label}</span>${v&&v.worked?`<span class="daymoney">+$20 · −${money(cost)}</span>`:''}${v&&num(v.gap)>0?`<span class="daytag" style="color:#a63f3a">Faltó ${money(v.gap)}</span>`:''}`;e.addEventListener('click',()=>openDay(key));cal.append(e)}
+ renderPetty();
+}
+function renderPetty(){let expenses=data.petty.filter(x=>x.kind==='expense').reduce((a,x)=>a+num(x.amount),0),paid=data.petty.filter(x=>x.kind==='payment').reduce((a,x)=>a+num(x.amount),0);$('pettySpent').textContent=money(expenses);$('pettyPaid').textContent=money(paid);$('pettyDebt').textContent=money(expenses-paid);let list=$('pettyList');list.innerHTML='';let arr=[...data.petty].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);if(!arr.length){list.innerHTML='<div class="emptymsg">Todavía no hay movimientos. Anota tu primera compra. 🥪</div>';return}arr.forEach(x=>{let d=document.createElement('div');d.className='listitem';d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><strong>${x.kind==='expense'?'−':'+'}${money(x.amount)}</strong><span class="muted">${fmtDate(x.date)}</span></div><div>${esc(x.type||'Abono')}${x.note?' · '+esc(x.note):''}</div>`;list.append(d)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openDay(key){selected=key;const v=data.days[key]||{};$('dayTitle').textContent='Registro · '+fmtDate(key);$('worked').checked=!!v.worked;$('branch').value=v.branch||'';$('taxi').checked=!!v.taxi;$('taxiCost').value=v.taxiCost??'';$('gap').value=v.gap??'';$('notes').value=v.notes||'';$('taxiWrap').style.display=v.taxi?'block':'none';$('deleteDay').style.display=data.days[key]?'inline-block':'none';preview();$('dayModal').classList.add('show')}
+function preview(){let worked=$('worked').checked,branch=$('branch').value,taxi=$('taxi').checked,cost=fare(branch,selected,taxi,$('taxiCost').value),gap=num($('gap').value);$('taxiWrap').style.display=taxi?'block':'none';$('dayPreview').textContent=worked?`Sueldo del día: $20.00 · Transporte: ${money(cost)} · Faltante: ${money(gap)} · Neto de este día: ${money(20-cost-gap)}`:'Día sin sueldo. Si hubo un gasto de transporte, registra el día como trabajado para incluirlo en el cálculo.'}
+['worked','branch','taxi','taxiCost','gap'].forEach(id=>$(id).addEventListener('input',preview));
+$('saveDay').onclick=()=>{let worked=$('worked').checked,branch=$('branch').value,taxi=$('taxi').checked,taxiCost=num($('taxiCost').value),gap=num($('gap').value);if(worked&&!branch){alert('Selecciona la sucursal donde trabajaste.');return}if(taxi&&taxiCost<=0){alert('Ingresa el costo del taxi.');return}if(!worked&&(!gap)){delete data.days[selected]}else{data.days[selected]={worked,branch,taxi,taxiCost,gap,transport:worked?fare(branch,selected,taxi,taxiCost):0,notes:$('notes').value.trim()}}close('dayModal');save()};
+$('deleteDay').onclick=()=>{if(confirm('¿Borrar el registro de este día?')){delete data.days[selected];close('dayModal');save()}};
+function close(id){$(id).classList.remove('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+$('addToday').onclick=()=>openDay(new Date().toISOString().slice(0,10));
+$('addExpense').onclick=()=>{$('expenseDate').value=new Date().toISOString().slice(0,10);$('expenseAmount').value='';$('expenseNote').value='';$('expenseModal').classList.add('show')};
+$('addPayment').onclick=()=>{$('paymentDate').value=new Date().toISOString().slice(0,10);$('paymentAmount').value='';$('paymentNote').value='';$('paymentModal').classList.add('show')};
+$('saveExpense').onclick=()=>{let amount=num($('expenseAmount').value);if(!amount){alert('Ingresa un valor válido.');return}data.petty.push({id:Date.now(),kind:'expense',date:$('expenseDate').value,type:$('expenseType').value,amount,note:$('expenseNote').value.trim()});close('expenseModal');save()};
+$('savePayment').onclick=()=>{let amount=num($('paymentAmount').value);if(!amount){alert('Ingresa un valor válido.');return}data.petty.push({id:Date.now(),kind:'payment',date:$('paymentDate').value,type:'Abono / devolución',amount,note:$('paymentNote').value.trim()});close('paymentModal');save()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='respaldo-dinosueldo.json';a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!Array.isArray(x.petty))throw Error();if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){data={days:x.days,petty:x.petty};save();alert('Respaldo restaurado.')}}catch(err){alert('No se pudo leer ese respaldo.')}e.target.value=''};
+load();render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

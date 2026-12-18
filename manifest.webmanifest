@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "DinoSueldo",
+  "short_name": "DinoSueldo",
+  "description": "Calendario laboral, faltantes, transporte y caja chica.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fa",
+  "theme_color": "#253247",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

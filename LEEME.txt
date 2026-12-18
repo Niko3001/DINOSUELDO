@@ -1,0 +1,18 @@
+DinoSueldo — versión instalable (PWA)
+
+PUBLICAR EN GITHUB PAGES
+1. Crea un repositorio nuevo llamado dinosueldo.
+2. Sube todos los archivos de esta carpeta a la raíz: index.html, manifest.webmanifest, sw.js e icon.svg.
+3. En GitHub abre Settings → Pages.
+4. Selecciona Deploy from a branch, branch main y carpeta /(root). Guarda.
+5. Cuando publique, abre la dirección https://TU-USUARIO.github.io/dinosueldo/ en Chrome.
+
+INSTALAR EN ANDROID
+1. Abre la web publicada en Chrome.
+2. Menú ⋮ → Instalar aplicación o Añadir a pantalla principal.
+3. Confirma para tener DinoSueldo como icono.
+
+ESTADO DE ESTA ENTREGA
+Incluye instalación PWA y caché para volver a abrir la app sin conexión después de la primera carga. Los registros siguen guardándose localmente y puedes exportar/importar respaldos desde la app.
+
+La sincronización automática con Google Drive todavía requiere una configuración segura de Google Cloud OAuth para el dominio HTTPS publicado. No introduzcas contraseñas ni claves privadas en el HTML público. La siguiente etapa conecta Drive App Data, sincronización automática, cola offline y detección de conflictos.
