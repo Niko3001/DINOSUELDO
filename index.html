@@ -150,4 +150,220 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 </body>
+
+<!-- DINOSUELDO - SINCRONIZACIÓN CON GOOGLE DRIVE -->
+<script>
+(function () {
+  const CLIENT_ID =
+    "340087753839-htlishjhumjpgnn2rlco5qt7joppuaeq.apps.googleusercontent.com";
+
+  const FILE_NAME = "DINOSUELDO-respaldo.json";
+  const SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+
+  let tokenClient;
+  let accessToken = null;
+
+  function loadGoogleIdentity() {
+    return new Promise((resolve, reject) => {
+      if (window.google?.accounts?.oauth2) {
+        resolve();
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function getToken() {
+    await loadGoogleIdentity();
+
+    return new Promise((resolve, reject) => {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPE,
+        callback: (response) => {
+          if (response.error) {
+            reject(response);
+            return;
+          }
+          accessToken = response.access_token;
+          resolve(accessToken);
+        }
+      });
+
+      tokenClient.requestAccessToken();
+    });
+  }
+
+  async function driveRequest(url, options = {}) {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        Authorization: "Bearer " + accessToken,
+        ...options.headers
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Error de Google Drive: " + response.status);
+    }
+
+    return response.status === 204 ? null : response.json();
+  }
+
+  async function findBackup() {
+    const query = encodeURIComponent(
+      "name = '" + FILE_NAME + "' and trashed = false"
+    );
+
+    const result = await driveRequest(
+      "https://www.googleapis.com/drive/v3/files" +
+      "?spaces=appDataFolder&fields=files(id,name)&q=" + query
+    );
+
+    return result.files?.[0] || null;
+  }
+
+  async function backup() {
+    await getToken();
+
+    const data = {
+      app: "DINOSUELDO",
+      date: new Date().toISOString(),
+      storage: Object.fromEntries(
+        Object.entries(localStorage)
+      )
+    };
+
+    const content = JSON.stringify(data);
+    const existing = await findBackup();
+
+    const boundary = "dinosueldo_boundary";
+    const metadata = existing
+      ? {}
+      : {
+          name: FILE_NAME,
+          parents: ["appDataFolder"]
+        };
+
+    const body =
+      "--" + boundary + "\r\n" +
+      "Content-Type: application/json; charset=UTF-8\r\n\r\n" +
+      JSON.stringify(metadata) + "\r\n" +
+      "--" + boundary + "\r\n" +
+      "Content-Type: application/json\r\n\r\n" +
+      content + "\r\n" +
+      "--" + boundary + "--";
+
+    const url = existing
+      ? "https://www.googleapis.com/upload/drive/v3/files/" +
+        existing.id + "?uploadType=multipart"
+      : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
+
+    await driveRequest(url, {
+      method: existing ? "PATCH" : "POST",
+      headers: {
+        "Content-Type": "multipart/related; boundary=" + boundary
+      },
+      body
+    });
+
+    alert("¡Respaldo de DINOSUELDO guardado en Google Drive! 💚");
+  }
+
+  async function restore() {
+    await getToken();
+
+    const file = await findBackup();
+
+    if (!file) {
+      alert("Todavía no existe un respaldo en Google Drive.");
+      return;
+    }
+
+    if (!confirm("¿Deseas recuperar tu respaldo de DINOSUELDO?")) {
+      return;
+    }
+
+    const data = await driveRequest(
+      "https://www.googleapis.com/drive/v3/files/" +
+      file.id + "?alt=media"
+    );
+
+    if (data.app !== "DINOSUELDO" || !data.storage) {
+      throw new Error("El archivo de respaldo no es válido.");
+    }
+
+    Object.entries(data.storage).forEach(([key, value]) => {
+      localStorage.setItem(key, value);
+    });
+
+    alert("¡Respaldo recuperado! La aplicación se actualizará.");
+    location.reload();
+  }
+
+  function createPanel() {
+    if (!document.body || document.getElementById("dino-drive-panel")) {
+      return;
+    }
+
+    const panel = document.createElement("div");
+    panel.id = "dino-drive-panel";
+
+    panel.style.cssText = `
+      position:relative;
+      margin:16px auto;
+      padding:16px;
+      max-width:400px;
+      background:#e5f4e9;
+      border-radius:16px;
+      text-align:center;
+      color:#245c38;
+      font-family:Arial,sans-serif;
+      z-index:9999;
+    `;
+
+    panel.innerHTML = `
+      <h3>🦖 DINOSUELDO - Google Drive</h3>
+      <p>Protege tus datos con un respaldo.</p>
+      <button id="dino-backup"
+        style="padding:12px;margin:5px;border:0;border-radius:10px;background:#398b58;color:white;">
+        ☁️ Guardar respaldo
+      </button>
+      <button id="dino-restore"
+        style="padding:12px;margin:5px;border:0;border-radius:10px;background:#4779a8;color:white;">
+        📥 Recuperar respaldo
+      </button>
+    `;
+
+    document.body.appendChild(panel);
+
+    document.getElementById("dino-backup").onclick = async () => {
+      try {
+        await backup();
+      } catch (error) {
+        alert("No se pudo guardar: " + error.message);
+      }
+    };
+
+    document.getElementById("dino-restore").onclick = async () => {
+      try {
+        await restore();
+      } catch (error) {
+        alert("No se pudo recuperar: " + error.message);
+      }
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createPanel);
+  } else {
+    createPanel();
+  }
+})();
+</script>
 </html>
